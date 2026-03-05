@@ -1,26 +1,20 @@
 #include <iostream>
 #include <fstream>
+#include <string>
 using namespace std;
 
 class Point {
 private:
-    double x;
-    double y;
-    double z;
+    double x, y, z;
 
 public:
-    Point(double x = 0, double y = 0, double z = 0) {
-        this->x = x;
-        this->y = y;
-        this->z = z;
-    }
-
     void Input() {
-        cout << "Введіть x: ";
+        cout << "Введіть координати точки\n";
+        cout << "x: ";
         cin >> x;
-        cout << "Введіть y: ";
+        cout << "y: ";
         cin >> y;
-        cout << "Введіть z: ";
+        cout << "z: ";
         cin >> z;
     }
 
@@ -28,14 +22,13 @@ public:
         cout << "Точка: (" << x << ", " << y << ", " << z << ")" << endl;
     }
 
-    // Аксесори (get)
     double GetX() { return x; }
     double GetY() { return y; }
     double GetZ() { return z; }
 
-    void SetX(double x) { this->x = x; }
-    void SetY(double y) { this->y = y; }
-    void SetZ(double z) { this->z = z; }
+    void SetX(double value) { x = value; }
+    void SetY(double value) { y = value; }
+    void SetZ(double value) { z = value; }
 
     void SaveToFile(string filename) {
         ofstream file(filename);
@@ -54,9 +47,74 @@ public:
     }
 };
 
-int main() {
-    Point p;
+class Student {
+private:
+    string pib;
+    string birthDate;
+    string phone;
+    string city;
+    string country;
+    string university;
+    string universityCity;
+    string universityCountry;
+    string group;
 
+public:
+    void Input() {
+        cin.ignore();
+
+        cout << "\nВведіть ПІБ: ";
+        getline(cin, pib);
+
+        cout << "Дата народження: ";
+        getline(cin, birthDate);
+
+        cout << "Телефон: ";
+        getline(cin, phone);
+
+        cout << "Місто: ";
+        getline(cin, city);
+
+        cout << "Країна: ";
+        getline(cin, country);
+
+        cout << "Навчальний заклад: ";
+        getline(cin, university);
+
+        cout << "Місто навчального закладу: ";
+        getline(cin, universityCity);
+
+        cout << "Країна навчального закладу: ";
+        getline(cin, universityCountry);
+
+        cout << "Група: ";
+        getline(cin, group);
+    }
+
+    void Show() {
+        cout << "\nІнформація про студента:\n";
+        cout << "ПІБ: " << pib << endl;
+        cout << "Дата народження: " << birthDate << endl;
+        cout << "Телефон: " << phone << endl;
+        cout << "Місто: " << city << endl;
+        cout << "Країна: " << country << endl;
+        cout << "Навчальний заклад: " << university << endl;
+        cout << "Місто закладу: " << universityCity << endl;
+        cout << "Країна закладу: " << universityCountry << endl;
+        cout << "Група: " << group << endl;
+    }
+
+    string GetPIB() { return pib; }
+    string GetPhone() { return phone; }
+    string GetGroup() { return group; }
+
+    void SetPhone(string p) { phone = p; }
+    void SetGroup(string g) { group = g; }
+};
+
+int main() {
+
+    Point p;
     p.Input();
     p.Show();
 
@@ -65,7 +123,12 @@ int main() {
     Point p2;
     p2.LoadFromFile("point.txt");
 
-    cout << "Дані з файлу:" << endl;
+    cout << "Дані точки з файлу:\n";
     p2.Show();
+
+
+    Student s;
+    s.Input();
+    s.Show();
 
 }
